@@ -1,0 +1,6 @@
+interface:
+  display_name: "图搜股票"
+  short_description: "根据蜡烛图反查股票、ETF或指数，并生成带差异标注的四宫格对照图"
+  default_prompt: "帮我找到这只股票。"
+policy:
+  allow_implicit_invocation: true
