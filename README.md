@@ -106,13 +106,20 @@ python -m pip install -r requirements-market.txt
 ## 工作流程
 
 ```mermaid
-flowchart LR
-    A[截图与已有线索] --> B[依次确认缺失信息]
-    B --> C[提取并核对 K 线]
-    C --> D[季线趋势初筛]
-    D --> E[候选区间多周期复核]
-    E --> F[独立行情源交叉核验]
-    F --> G[候选排序与四宫格]
+flowchart TB
+    subgraph prepare[准备]
+        direction LR
+        A[截图与已有线索] --> B[依次确认缺失信息]
+    end
+    subgraph search[筛选]
+        direction LR
+        C[提取并核对 K 线] --> D[季线趋势初筛] --> E[多周期复核]
+    end
+    subgraph deliver[核验与交付]
+        direction LR
+        F[独立来源交叉核验] --> G[候选排序与四宫格]
+    end
+    prepare --> search --> deliver
 ```
 
 | 阶段 | 检查什么 | 留下什么 |
